@@ -12,7 +12,7 @@ pipeline {
         	steps {
         		echo "Build: ${APP_NAME}, bild #${BUILD_NUMBER}"
         		sh "ls -la"
-        	
+			}        	
         }
         stage("Test"){
         	steps {
