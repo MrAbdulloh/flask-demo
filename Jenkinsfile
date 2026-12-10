@@ -41,6 +41,14 @@ pipeline {
 
 			}
 		}
+		stage("Secret demo"){
+			steps {
+				withCredentials([string(credentialsId: "demo-token", variable: "TOKEN")]){
+					sh 'echo "token: $TOKEN"'
+					sh 'echo "uzunligi: ${#TOKEN}"'
+				}
+			}
+		}
 		stage("Smoke test"){
 			when{expression {params.RUN_SMOKE} }
 			steps {
