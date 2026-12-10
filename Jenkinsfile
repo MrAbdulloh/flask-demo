@@ -17,9 +17,19 @@ pipeline {
 		}
 		stage("test2"){
 			steps{
-				sh "ls -la"
+				sh ls -la
 			}
 		}               
+		stage("test3"){
+			steps {
+				"""
+				free -h
+				"""
+			}
+		}
+		stage("test4"){
+			sh "ps"
+		}
     }
     post {
     	success {echo "SUCCESS: pipline otdi"}
