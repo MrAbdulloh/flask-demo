@@ -6,7 +6,7 @@ app = Flask(__name__)
 VERSION = os.environ.get("APP_VERSION", "dev")
 
 
-@app.get("/")
+@app.get("/asdf")
 def index():
     return f"Hello from flask-demo! version={VERSION}\n"
 
