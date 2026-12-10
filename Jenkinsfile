@@ -7,6 +7,7 @@ pipeline {
 
 	environment {
 		IMAGE = "fast-demo:${BUILD_NUMBER}"
+		SMOKE = "flask-demo-smoke"
 	}
     
     stages {
@@ -28,7 +29,7 @@ pipeline {
 		}
 		stage("Smoke test"){
 			steps {
-				sh "docker run -d --name fast-demo-smoke -p 5001:5000 ${IMAGE}"
+				sh "docker run -d --name ${SMOKE} -p 5001:5000 ${IMAGE}"
 				sh "sleep 3"
 				sh "curl -fsS http://localhost:5001/health"
 			}
@@ -36,7 +37,7 @@ pipeline {
     }
     post {
     	always {
-    		sh "docker rm -f flask-demo-smoke"
+    		sh "docker rm -f ${SMOKE}"
     	}
     	success {echo "SUCCESS: Image tayyor ${IMAGE}"}
     	failure {echo "FAILURE: console logni oqing"}
