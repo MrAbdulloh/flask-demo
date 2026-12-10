@@ -1,6 +1,13 @@
 pipeline {
     agent any
 
+	options {
+		timeout(time: 15, unit: "MINUTES")
+		buildDiscarder(logRotator(numToKeepStr: "20"))
+		disableConcurrentBuilds()
+		timestamps()
+	}
+	
     triggers {
         pollSCM('H/2 * * * *')
     }
