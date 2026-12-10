@@ -22,7 +22,8 @@ pipeline {
 		}
 		stage("Build"){
 			steps {
-				sh "docker build --build-arg APP_VERSION=${BUILD_NUMBER} -t ${IMAGE} -t fast-demo:latest"
+                sh "docker build --build-arg APP_VERSION=${BUILD_NUMBER} -t ${IMAGE} -t flask-demo:latest ."
+
 			}
 		}
 		stage("Smoke test"){
