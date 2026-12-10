@@ -15,7 +15,11 @@ pipeline {
 				"""
 			}
 		}
-               
+		stage("test2"){
+			steps{
+				sh "ls -la"
+			}
+		}               
     }
     post {
     	success {echo "SUCCESS: pipline otdi"}
