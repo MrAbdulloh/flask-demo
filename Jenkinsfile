@@ -4,27 +4,17 @@ pipeline {
     triggers {
         pollSCM('H/2 * * * *')
     }
-    environment {
-        APP_NAME = "flask-demo"
-    }
     stages {
-        stage('Build'){
-        	steps {
-        		echo "Build: ${APP_NAME}, bild #${BUILD_NUMBER}"
-        		sh "ls -la"
-			}        	
-        }
-        stage("Test"){
-        	steps {
-        		sh "test -f README.md"
-        	}
-        }
-        stage("Deploy"){
-        	steps{
-        		echo "Deploy hali yo'q"
-        	}
-        }
-        
+		stage("Test") {
+			steps {
+                sh """
+                    docker run --rm -v "\$PWD":/app -w /app \
+                        -e PYTHONDONTWRITEBYTECODE=1 \
+                        python:3.12-slim \
+                        sh -c "pip install -q --root-user-action=ignore --disable-pip-version-check -r requirements-dev.txt && python -m pytest -q -p no:cacheprovider"
+			}
+		}
+               
     }
     post {
     	success {echo "SUCCESS: pipline otdi"}
