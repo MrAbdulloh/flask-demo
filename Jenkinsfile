@@ -29,7 +29,7 @@ pipeline {
 			}
 		}
 		stage("test4"){
-			step {
+			steps {
 				sh "echo 'hello world'"
 			}
 		}
