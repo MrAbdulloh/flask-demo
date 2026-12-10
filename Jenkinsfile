@@ -7,6 +7,10 @@ pipeline {
 		disableConcurrentBuilds()
 		timestamps()
 	}
+	parameters {
+		choice(name: "ENV", choices: ["dev", "stage", "prod"], description: "Qaysi muhidda")
+		booleanParam(name: "RUN_SMOKE", defaultValue: true, description: "Smoke test ishlasinmi")
+	}
 	
     triggers {
         pollSCM('H/2 * * * *')
@@ -21,6 +25,7 @@ pipeline {
     
 		stage("Test") {
 			steps {
+				echo "ENV=${params.ENV} RUN_SMOKE=${params.RUN_SMOKE}"
                 sh """
                     docker run --rm -v "\$PWD":/app -w /app \
                         -e PYTHONDONTWRITEBYTECODE=1 \
@@ -36,6 +41,7 @@ pipeline {
 			}
 		}
 		stage("Smoke test"){
+			when{expression {params.RUN_SMOKE} }
 			steps {
 				sh "docker run -d --name ${SMOKE} -p 5001:5000 ${IMAGE}"
 				sh "sleep 3"
