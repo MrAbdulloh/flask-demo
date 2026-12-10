@@ -18,6 +18,41 @@ pipeline {
 	}
     
     stages {
+		stage("Check"){
+			parallel {
+		        stage("Lint") {
+		            steps {
+		                sh """
+		                    docker run --rm -u "\$(id -u):\$(id -g)" -e HOME=/tmp -v "\$PWD":/app -w /app python:3.12-slim \
+		                        sh -c "pip install -q --user --disable-pip-version-check --no-warn-script-location ruff && python -m ruff check ."
+		                """
+		            }
+		        }
+		        
+				stage("Test") {
+					steps {
+		                sh """
+		                    docker run --rm -v "\$PWD":/app -w /app \
+		                        -e PYTHONDONTWRITEBYTECODE=1 \
+		                        python:3.12-slim \
+		                        sh -c "pip install -q --root-user-action=ignore --disable-pip-version-check -r requirements-dev.txt && python -m pytest -q --junitxml=reports/junit.xml"
+						"""
+					}
+				}
+			    post {
+			    	always {
+			    		sh "docker rm -f ${SMOKE}"
+			    		junit "reports/*.xml"
+			    	}
+			    	success {echo "SUCCESS: Image tayyor ${IMAGE}"}
+			    	failure {echo "FAILURE: console logni oqing"}
+			    }	
+				
+			}
+			
+		}
+
+    
 		stage("Test") {
 			steps {
                 sh """
