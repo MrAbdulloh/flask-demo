@@ -35,7 +35,10 @@ pipeline {
 		}
     }
     post {
-    	success {echo "SUCCESS: pipline otdi"}
+    	always {
+    		sh "docker rm -f flask-demo-smoke || true"
+    	}
+    	success {echo "SUCCESS: Image tayyor ${IMAGE}"}
     	failure {echo "FAILURE: console logni oqing"}
     }
 
