@@ -17,18 +17,21 @@ pipeline {
 		}
 		stage("test2"){
 			steps{
-				sh ls -la
+				sh "ls -la"
 			}
 		}               
 		stage("test3"){
 			steps {
+				sh
 				"""
 				free -h
 				"""
 			}
 		}
 		stage("test4"){
-			sh "ps"
+			step {
+				sh "echo 'hello world'"
+			}
 		}
     }
     post {
