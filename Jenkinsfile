@@ -36,7 +36,7 @@ pipeline {
     }
     post {
     	always {
-    		sh "docker rm -f flask-demo-smoke || true"
+    		sh "docker stop flask-demo-smoke"
     	}
     	success {echo "SUCCESS: Image tayyor ${IMAGE}"}
     	failure {echo "FAILURE: console logni oqing"}
