@@ -22,10 +22,7 @@ pipeline {
 		}               
 		stage("test3"){
 			steps {
-				sh
-				"""
-				free -h
-				"""
+				sh "free -h"
 			}
 		}
 		stage("test4"){
