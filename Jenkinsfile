@@ -4,6 +4,11 @@ pipeline {
     triggers {
         pollSCM('H/2 * * * *')
     }
+
+	environment {
+		IMAGE = "fast-demo:${BUILD_NUMBER}"
+	}
+    
     stages {
 		stage("Test") {
 			steps {
@@ -15,19 +20,16 @@ pipeline {
 				"""
 			}
 		}
-		stage("test2"){
-			steps{
-				sh "ls -la"
-			}
-		}               
-		stage("test3"){
+		stage("Build"){
 			steps {
-				sh "free -h"
+				sh "docker build --build-arg APP_VERSION=${BUILD_NUMBER} -t ${IMAGE} -t fast-demo:latest"
 			}
 		}
-		stage("test4"){
+		stage("Smoke test"){
 			steps {
-				sh "echo 'hello world'"
+				sh "docker run -d --name fast-demo-smoke -p 5001:5000 ${IMAGE}"
+				sh "sleep 3"
+				sh "curl -fsS http://localhost:5001/health"
 			}
 		}
     }
