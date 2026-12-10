@@ -26,7 +26,7 @@ pipeline {
 		stage("Test") {
 			steps {
 				echo "ENV=${params.ENV} RUN_SMOKE=${params.RUN_SMOKE}"
-				sh 'echo "Muhit: ${params.ENV}"'
+				sh "echo Muhit: ${params.ENV}"
                 sh """
                     docker run --rm -v "\$PWD":/app -w /app \
                         -e PYTHONDONTWRITEBYTECODE=1 \
