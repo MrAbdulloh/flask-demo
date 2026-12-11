@@ -83,6 +83,11 @@ pipeline {
     	always {
     		sh "docker rm -f ${SMOKE}"
     		sh "docker logout ${REGISTRY} || true"
+            sh "docker rmi ${REGISTRY}/${IMAGE} || true"
+    	    sh '''
+                docker images fast-demo --format "{{.Tag}}" | sort -n | head -n -10 \
+                  | xargs -r -I{} docker rmi fast-demo:{} || true
+            '''
     		junit "reports/*.xml"
     	}
     	success {echo "SUCCESS: Image tayyor ${IMAGE}"}
