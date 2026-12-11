@@ -19,6 +19,7 @@ pipeline {
 	environment {
 		IMAGE = "fast-demo:${BUILD_NUMBER}"
 		SMOKE = "flask-demo-smoke"
+		REGISTRY = "localhost:5000"
 	}
     
     stages {
@@ -57,10 +58,20 @@ pipeline {
 				sh "curl -fsS http://localhost:5001/health"
 			}
 		}
+		stage("Push"){
+			steps{
+				withCredentials([usernamePassword(credentialsId: "registry-creds", usernameVariable: "REG_USER", passwordVariable: "REG_PASS")]){
+					sh 'echo "$REG_PASS" | docker login "$REGISTRY" -u "REG_USER" --password-stdin'
+				}
+				sh "docker tag ${IMAGE} ${REGISTRY}/${IMAGE}"
+				sh "docker push ${REGISTRY}/${IMAGE}"
+			}
+		}
     }
     post {
     	always {
     		sh "docker rm -f ${SMOKE}"
+    		sh "docker logout ${REGISTRY} || true"
     		junit "reports/*.xml"
     	}
     	success {echo "SUCCESS: Image tayyor ${IMAGE}"}
